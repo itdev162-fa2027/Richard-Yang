@@ -1,6 +1,10 @@
 using Persistence;
+using Stripe;
+
 
 var builder = WebApplication.CreateBuilder(args);
+//Configure Stripe API key
+StripeConfiguration.ApiKey = builder.Configuration["Stripe:SecretKey"];
 
 builder.Services.AddCors(options =>
 {
@@ -21,7 +25,6 @@ builder.Services.AddControllers()
     });
 builder.Services.AddDbContext<DataContext>();
 
-builder.Services.AddDbContext<DataContext>();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
