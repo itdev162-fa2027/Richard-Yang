@@ -1,9 +1,9 @@
 import { useState, useEffect } from "react";
 import { useSearchParams, useNavigate } from "react-router-dom";
-import { getOrderById } from "../../services/api";
+import { getOrderBySessionId  } from "../../services/api";
 import "./OrderSuccess.css";
 
-function OrderSuccess() {
+function OrderSuccess({ clearCart }) {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const [order, setOrder] = useState(null);
@@ -11,18 +11,23 @@ function OrderSuccess() {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    const orderId = searchParams.get("orderId");
+    const sessionId  = searchParams.get("session_id");
 
-    if (!orderId) {
-      setError("No order ID found");
+    if (!sessionId) {
+      setError("No Session ID found");
       setLoading(false);
       return;
     }
     const fetchOrder = async () => {
       try {
         setLoading(true);
-        const orderData = await getOrderById(orderId);
+        const orderData = await getOrderBySessionId(sessionId);
         setOrder(orderData);
+         // Empty the cart once Stripe reports the order paid
+        if (orderData.status === 1) {
+          clearCart();
+        }
+
         setError(null);
       } catch (err) {
         setError("Failed to load order details. Please contact support.");
@@ -32,7 +37,7 @@ function OrderSuccess() {
       }
     };
     fetchOrder();
-  }, [searchParams]);
+  }, [searchParams, clearCart]);
 
   if (loading) {
     return (
