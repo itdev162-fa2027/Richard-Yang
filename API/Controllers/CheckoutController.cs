@@ -94,7 +94,7 @@ public class CheckoutController : ControllerBase
             SuccessUrl = $"http://localhost:5173/order/success?session_id={{CHECKOUT_SESSION_ID}}",
             CancelUrl = "http://localhost:5173/checkout/cancelled",
             CustomerEmail = request.CustomerEmail,
-            ClientReferenceId = order.Id.ToString(), //link session to our order
+            ClientReferenceId = order.Id.ToString(), //link session to order
         };
 
         var service = new SessionService();
